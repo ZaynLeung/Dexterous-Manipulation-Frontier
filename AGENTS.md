@@ -11,23 +11,16 @@ The goal is not to be a generic robot-manipulation bibliography. The goal is to 
 - data collection pipelines, teleoperation systems, simulation stacks, benchmarks, and datasets
 - surveys, reviews, and taxonomy resources that help structure the field
 
-## Single-file content policy
+## Repository layout
 
-All curated content lives in `README.md`.
-
-Do **not** create `contents/` pages for paper organization.
-Do **not** split the awesome list into multiple markdown content files unless the user explicitly requests it.
-
-Allowed root-level files:
-- `README.md` - the canonical awesome list
-- `AGENTS.md` - governance and maintenance rules
-- `LICENSE`
-- `.gitignore`
-- optional static assets under `assets/` or `imgs/` when they improve presentation
+- [README.md](README.md) is the landing page and contents index; keep detailed tables out of it.
+- `docs/` holds the canonical resource tables, organized by section and technical topic.
+- `assets/` holds shared resource illustrations.
+- `knowledge-network/` is an independent static visualization; see the [maintenance guide](knowledge-network/README.md).
 
 ## Canonical section layout
 
-`README.md` should use this top-level structure:
+The resource catalog uses these five sections:
 1. `Hardware & Sensor Systems`
 2. `Dexterity Capabilities & Tasks`
 3. `Methodology`
@@ -119,7 +112,7 @@ Minimum bar for inclusion:
 - and/or an official project page, dataset page, or GitHub repo from the authors / lab / organization.
 
 If a candidate cannot be verified with enough confidence:
-- do **not** add it to `README.md`
+- do **not** add it to the topic pages
 - do **not** guess missing metadata, URLs, venues, or affiliations
 - do **not** include partially confirmed or rumor-like items just because they seem relevant
 
@@ -191,8 +184,9 @@ When adding entries:
 2. check whether the resource should also appear in a second section
 3. normalize the six metadata columns
 4. insert in descending date order
-5. update the Table of Contents only if headings changed
-6. keep the README readable; do not over-tag
+5. update the contents links if pages or headings changed
+6. sync the knowledge network in the same change: map the resource to an existing technology node; if it introduces a distinct technology, add or update its node, topic link, and typed relationships. Never add a paper as a graph node.
+7. run `node knowledge-network/validate.cjs`
 
 When reorganizing:
 - prefer adding or refining subsections over inventing many new top-level sections
@@ -218,7 +212,7 @@ Recommended examples:
 ## What to avoid
 
 - Do not add back the old UMI-specific scope or UMI-only taxonomy.
-- Do not revert to a multi-file `contents/` structure.
+- Do not move detailed resource tables back into the root index.
 - Do not add long prose summaries for every paper.
 - Do not turn the repo into a general robot manipulation survey.
 - Do not introduce inconsistent table schemas across sections.
@@ -232,4 +226,5 @@ Recommended examples:
 - Does the row use the six required columns?
 - Is the date normalized and ordering reasonable?
 - Are `Paper / Resource` and `Others` links canonical and working?
-- Does the change preserve the single-README architecture?
+- Does the page remain reachable from the contents index?
+- Is the technology represented in the knowledge network, with valid topic links and meaningful relationships?

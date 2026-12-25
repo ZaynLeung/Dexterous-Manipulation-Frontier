@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵巧操作 · 技术知识网络</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/d3.v7.min.js"></script>
+  <script defer src="graph-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="eyebrow">DEXTEROUS MANIPULATION FRONTIER</span>
+      <h1>灵巧操作 · 技术知识网络</h1>
+      <p>从硬件、任务、方法与基础设施四个角度探索技术路线。</p>
+    </div>
+    <nav aria-label="项目链接">
+      <a href="https://github.com/ZaynLeung/Dexterous-Manipulation-Frontier">资源目录 ↗</a>
+      <a href="https://github.com/ZaynLeung/Dexterous-Manipulation-Frontier/tree/main/knowledge-network">维护教程 ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="workspace" aria-label="图谱探索区">
+      <div class="toolbar">
+        <label>技术组 <select id="groups"><option value="">全部技术组</option></select></label>
+        <label>关系 <select id="types"><option value="">全部关系</option></select></label>
+        <label class="check"><input id="labels" type="checkbox"> 全部边标签</label>
+        <button id="zoom-out" type="button" aria-label="缩小">−</button>
+        <button id="zoom-in" type="button" aria-label="放大">+</button>
+        <button id="fit" type="button">适配视图</button>
+      </div>
+      <div id="stage">
+        <svg id="graph" aria-label="灵巧操作技术关系图，亦可用右侧搜索和技术列表探索"></svg>
+        <p id="empty" hidden>此条件下没有可显示的技术。请切换技术组或关系。</p>
+        <noscript>查看交互图谱需要开启 JavaScript。</noscript>
+      </div>
+      <footer><span id="counts" role="status"></span><span>滚轮缩放 · 拖动空白平移 · 拖动节点 · 双击空白适配</span></footer>
+    </section>
+    <aside class="sidebar" aria-label="技术搜索和关系解释">
+      <label for="search">搜索技术</label>
+      <input id="search" type="search" placeholder="例如：触觉、VLA、sim-to-real" autocomplete="off">
+      <ul id="results" aria-label="技术列表"></ul>
+      <section id="detail" aria-label="技术与关系详情"></section>
+      <details class="legend" open><summary>如何读图</summary>
+        <p>箭头表示从来源到目标；技术演进边表示路线的扩展，不等于严格年代顺序。点击节点或边查看说明。</p>
+        <ul id="legend-groups"></ul><ul id="legend-types"></ul>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>
